@@ -5,7 +5,7 @@ import requests
 
 # 페이지 설정 및 제목
 st.title("🤖 기상청 우리동네 날씨 챗봇")
-st.title("12345")
+
 # 기상청 지점번호 매핑 딕셔너리 (도시 이름 -> 기상청 지점 번호 stn)
 station_map = {
     "서울": "108",
