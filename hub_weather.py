@@ -41,6 +41,8 @@ def get_kma_weather(stn_id):
     url = f"https://apihub.kma.go.kr/api/typ01/url/kma_sfctm2.php?tm={tm_value}&stn={stn_id}&help=1&authKey={auth_key}"
     
     response = requests.get(url)
+    st.write("API:", url)
+    st.write("서버응답:", response.text)
     
     try:
         # 데이터 파싱 - 전체 텍스트를 줄바꿈('\n') 기준으로 쪼개서 리스트로 만들기
