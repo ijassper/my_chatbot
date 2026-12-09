@@ -91,8 +91,8 @@ if prompt := st.chat_input("도시 이름을 입력하세요 (예: 서울, 부�
             
             if result["success"]:
                 reply = f"대한민국 기상청 관측 기준 [{prompt}]의 날씨입니다.\n\n" \
-                        f"🌡️ **현재 기온**: {result['temp']} °C\n" \
-                        f" **바람 풍속**: {result['wind']} m/s\n" \
+                        f"🌡️ **현재 기온**: {result['temp']} °C\n\n" \
+                        f"💨 **바람 풍속**: {result['wind']} m/s\n\n" \
                         f" **상대 습도**: {result['humidity']} %"
             else:
                 reply = "죄송합니다. 현재 기상청 서버에서 데이터를 가져오지 못했어요. 잠시 후 다시 시도해 주세요!"
