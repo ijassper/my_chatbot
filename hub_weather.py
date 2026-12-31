@@ -74,7 +74,8 @@ def get_kma_weather(stn_id):
         return {"success": False, "error": str(e)}
 
 # 6. 채팅 입력창 (하단 고정)
-if prompt := st.chat_input("도시 이름을 입력하세요 (예: 서울, 부산, 대전)"):
+#if prompt := st.chat_input("도시 이름을 입력하세요 (예: 서울, 부산, 대전)"):
+if prompt := st.chat_input("날씨가 궁금한 도시를 물어보세요."):
     # 사용자 질문 출력 및 세션 저장
     with st.chat_message("user"):
         st.markdown(prompt)
@@ -84,6 +85,14 @@ if prompt := st.chat_input("도시 이름을 입력하세요 (예: 서울, 부�
     with st.chat_message("assistant"):
         # 딕셔너리에 있는 도시인지 확인 (없으면 기본값 서울 '108' 지정)
         stn_id = station_map.get(prompt)
+
+        # 질문에서 도시 찾기
+        # 반복문 prompt에서 stn_id = "108"인지 확인
+        for city, code 변수2 in station_map:
+            if city in prompt:
+                stn_id = code
+                break #반복 중단
+        
         
         if stn_id:
             # 날씨 데이터 가져오기 실행
@@ -93,7 +102,7 @@ if prompt := st.chat_input("도시 이름을 입력하세요 (예: 서울, 부�
                 reply = f"대한민국 기상청 관측 기준 [{prompt}]의 날씨입니다.\n\n" \
                         f"🌡️ **현재 기온**: {result['temp']} °C\n\n" \
                         f"💨 **바람 풍속**: {result['wind']} m/s\n\n" \
-                        f" **상대 습도**: {result['humidity']} %"
+                        f"💧 **상대 습도**: {result['humidity']} %"
             else:
                 reply = "죄송합니다. 현재 기상청 서버에서 데이터를 가져오지 못했어요. 잠시 후 다시 시도해 주세요!"
         else:
