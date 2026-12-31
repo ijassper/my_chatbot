@@ -88,7 +88,7 @@ if prompt := st.chat_input("날씨가 궁금한 도시를 물어보세요."):
 
         # 질문에서 도시 찾기
         # 반복문 prompt에서 stn_id = "108"인지 확인
-        for city, code 변수2 in station_map:
+        for city, code in station_map:
             if city in prompt:
                 stn_id = code
                 break #반복 중단
